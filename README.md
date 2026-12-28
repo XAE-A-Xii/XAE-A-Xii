@@ -1,24 +1,63 @@
 ### Hi, I'm Lollygag
 
-I fix bugs and build features in open-source AI tools, and make small apps for people I know.
+I fix bugs and build features in open-source AI tools. I like explaining how things work, so here are four things I've worked on, each as a short lesson.
 
-**Open source.** I've had nearly 100 pull requests merged since the start of December ([see them all](https://github.com/search?q=is%3Apr+is%3Amerged+author%3AXAE-A-Xii+-user%3AXAE-A-Xii&type=pullrequests)). A few I'd show first:
+#### 1. You and an AI edit the same page. Whose change survives?
 
-| Project | What changed |
-|---|---|
-| [Paca](https://github.com/Paca-AI/paca), an open-source alternative to Jira | AI assistants can connect to it over the internet (experimental): the [remote server](https://github.com/Paca-AI/paca/pull/927), the [OAuth 2.1 sign-in](https://github.com/Paca-AI/paca/pull/944) and [ways to revoke access](https://github.com/Paca-AI/paca/pull/963) |
-| Paca | [An AI agent's edit is no longer silently overwritten](https://github.com/Paca-AI/paca/pull/988) when a person has the same document open |
-| [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens), for looking inside language models | [Attention scores on OPT, XGLM and GPT-Neo](https://github.com/TransformerLensOrg/TransformerLens/pull/2156) were really probabilities, with no warning. Now they're the real scores |
-| [SAELens](https://github.com/decoderesearch/SAELens), for training sparse autoencoders | The newer `SAETransformerBridge` can [leave out special tokens](https://github.com/decoderesearch/SAELens/pull/843), as the older class already could |
-| [DeepTutor](https://github.com/HKUDS/DeepTutor), an AI tutor | [A reminder that reached nobody is tried again](https://github.com/HKUDS/DeepTutor/pull/3803) instead of being lost |
-| [LightRAG](https://github.com/HKUDS/LightRAG), search over your own documents | [RTF files are read as text](https://github.com/HKUDS/LightRAG/pull/5148), so names like 张伟 and München survive |
+You open a document. While you're typing, an AI agent changes the same document. Then you save.
 
-I have the triage role on Paca.
+Before, your save replaced the whole page, so the agent's change could disappear and nobody was told.
 
-**Projects**
+Now **your save says which version it started from.** If the page has changed since, the server says no. The editor tries again if nothing would be lost. If something would, it warns you and keeps your text until you decide.
 
-- [**WA Decryptor**](https://github.com/XAE-A-Xii/whatsapp-listings-extractor): an Android app I built for my father. It turns property messages in WhatsApp groups into a clean spreadsheet, entirely on the phone.
-- [**Whittle**](https://github.com/XAE-A-Xii/whittle): a hackathon project I worked on. An agent that tests and fine-tunes open models, and stops at the cheapest one that's good enough for the job.
-- [**Gurugram sectors map**](https://github.com/XAE-A-Xii/expressway): an interactive map of the city's sectors, with the data to download, cleaned up from official government maps ([open it](https://expressway-wheat.vercel.app)).
+→ [Paca #988](https://github.com/Paca-AI/paca/pull/988), in an open-source alternative to Jira
+
+#### 2. How do you let an AI into your account without giving it your password?
+
+Think of a hotel key card. It opens your room, it stops working after a while, and reception can cancel it without changing the lock.
+
+OAuth works like that. You sign in yourself and approve the assistant, and it gets **a key of its own**. You can cancel that key whenever you like, and the assistant never sees your password.
+
+→ I built this for Paca in three steps: [the server AI assistants connect to](https://github.com/Paca-AI/paca/pull/927), [the sign-in](https://github.com/Paca-AI/paca/pull/944) and [cancelling a key](https://github.com/Paca-AI/paca/pull/963). It's experimental.
+
+#### 3. When is a score not a score?
+
+As a language model reads, it scores how much each word so far matters right now. Then it squashes the scores into shares that add up to 1.
+
+TransformerLens lets researchers look at both. But on three families of models, it showed the shares where the scores should be, with no warning. Here is one tiny test model, rounded:
+
+| | Word 1 | Word 2 | Word 3 | Word 4 |
+|---|---|---|---|---|
+| What it showed | 0.00 | 0.00 | 0.00 | 1.00 |
+| The real scores | 0.77 | -0.17 | -4.09 | 25.80 |
+
+In the top row, the first three words look the same. **The real scores show they aren't.**
+
+→ [TransformerLens #2156](https://github.com/TransformerLensOrg/TransformerLens/pull/2156), a tool for looking inside language models
+
+#### 4. What happens to a reminder when nobody's home?
+
+You ask an AI tutor to remind you at 3 pm. At 3 pm, the AI model is down.
+
+Before, the reminder was deleted anyway, and you never knew. Now it's tried again after 1, 5 and 15 minutes.
+
+→ [DeepTutor #3803](https://github.com/HKUDS/DeepTutor/pull/3803)
+
+<details>
+<summary><b>Your turn:</b> if a reminder fails halfway through, should it always be tried again?</summary>
+
+No. If it had already done something, like sending half the message, a second try could do it twice. So it's only tried again when nothing can be repeated.
+
+</details>
+
+---
+
+**More of my work.** 100 pull requests merged in 13 projects since the start of December ([see them all](https://github.com/search?q=is%3Apr+is%3Amerged+author%3AXAE-A-Xii+-user%3AXAE-A-Xii&type=pullrequests)). I have the triage role on Paca.
+
+**Things I've worked on**
+
+- [**WA Decryptor**](https://github.com/XAE-A-Xii/whatsapp-listings-extractor): the same flat gets posted again and again in WhatsApp groups. How do you find what's really for sale? I built this Android app for my father. It turns those messages into one clean spreadsheet, entirely on the phone.
+- [**Whittle**](https://github.com/XAE-A-Xii/whittle): do you always need the biggest AI model? This hackathon project tests and fine-tunes open models, and stops at the cheapest one that's good enough for the job.
+- [**Adtopia**](https://github.com/EvaLin2951/Adtopia): a team project. AI agents study which short videos do well and make ads for a brand, and a person approves each one. Parts of the code come from [Nomen](https://github.com/aiden-guan/Nomen).
 
 **How I work.** I use AI coding tools, mostly Claude Code, and say so in my pull requests. I test what I change, and describe only what I've actually run.
